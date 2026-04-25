@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home · Neisha Putrie A.</title>
+    <link rel="stylesheet" href="try.css">
+    <style>
+        .hero-center {
+            min-height: calc(100vh - 70px);
+            margin-top: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            color: #e6b0b0;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero-name {
+            font-size: 52px;
+            font-weight: 700;
+            color: #4b1528;
+            margin-bottom: 12px;
+            line-height: 1.1;
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: #b06080;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-filled {
+            font-size: 14px;
+            background-color: #e6b0b0;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-filled:hover {
+            background-color: #cc8a8a;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            font-size: 14px;
+            background-color: transparent;
+            color: #e6b0b0;
+            padding: 12px 28px;
+            border-radius: 30px;
+            border: 1.5px solid #e6b0b0;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #fbeaf0;
+            transform: translateY(-2px);
+        }
+
+        .hero-divider {
+            width: 40px;
+            height: 2px;
+            background-color: #e6b0b0;
+            margin: 0 auto 24px;
+            border-radius: 2px;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .hero-tag {
+            font-size: 12px;
+            background: #fbeaf0;
+            color: #993556;
+            border: 0.5px solid #ed93b1;
+            border-radius: 20px;
+            padding: 4px 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="try1.html" class="nav-link active">Home</a></li>
+                <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="port.html" class="nav-link">Portfolio</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="mobile-menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- sbutton kesyil -->
+    <div class="hero-center">
+        <p class="hero-label">Selamat Datang</p>
+        <h1 class="hero-name">Neisha Putrie A.</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-sub">Absen 27 &nbsp;·&nbsp; XR5 &nbsp;·&nbsp; RPL</p>
+        <div class="hero-tags">
+            <span class="hero-tag"> 🎓</span>
+            <span class="hero-tag"> 🎹</span>
+            <span class="hero-tag">HTML & CSS 💻</span>
+        </div>
+        <div class="hero-btns">
+            <a href="port.html" class="btn-filled">Lihat Portfolio →</a>
+            <a href="about.html" class="btn-outline">About </a>
+        </div>
+    </div>
+
+
+</body>
+</html>

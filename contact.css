@@ -1,0 +1,319 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    margin-top: 70px;
+    padding: 60px 20px;
+    color: white;
+}
+
+header + main {
+    margin-top: 0;
+}
+
+/*mobile*/
+@media screen and (max-width: 768px) {
+    .container{
+    display: grid;
+    min-height: 100vh;
+    gap: 10px;
+    padding: 10px;
+
+     grid-template-areas:
+     "header"
+     "nav"
+     "content"
+     "ads"
+     "footer";
+
+     grid-template-rows: auto auto 1fr auto auto;
+}
+  .nav-links {
+    display: none; /* Sembunyikan menu secara default */
+    flex-direction: column; /* Biar menumpuk ke bawah */
+    position: absolute;
+    top: 60px; /* Sesuaikan dengan tinggi navbar kamu */
+    left: 0;
+    width: 100%;
+    background-color: #e5b0b0; /* Samakan dengan warna navbar agar menutup konten belakang */
+    padding: 20px;
+    z-index: 100; /* Supaya paling depan */
+  }
+}
+
+/*Tab*/
+@media  screen and (min-width: 768px) {
+    .container{
+        grid-template-areas: 
+        "header header"
+        "nav content"
+        "nav ads"
+        "footer footer";
+
+        grid-template-columns: 1fr 2fr;
+        grid-template-rows: auto 1fr auto auto;
+    }
+    .nav-menu {
+    display: flex;
+    flex-direction: column; /* vertical */
+    align-items: center;
+    }
+}
+
+/*desktop*/
+@media screen and (min-width: 1024px) {
+    .container {
+        grid-template-areas:
+            "header header header"
+            "nav content ads"
+            "footer footer footer";
+
+        grid-template-columns: 1fr 3fr 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+    .nav-menu {
+        flex-direction: row; /* horizontal */
+        justify-content: center;
+    }
+
+    .nav-item {
+        margin: 0 10px;
+    }
+}
+
+/*styling*/
+/*header*/
+header{
+    grid-area: header;
+    background: #e6b0b0;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+h2{
+    text-align: center;
+}
+/* NAV */
+.navbar {
+    background-color: #e6b0b0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.nav-item .nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+}
+.nav-link:hover {
+    color: #cc8a8a;
+}
+/* Active Link */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #00d4ff;
+}
+/* Mobile Menu Button */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+/* Main Content Padding */
+main {
+    margin-top: 70px;
+    padding: 50px 20px;
+    min-height: 100vh;
+}
+
+/*RESPONSIVE DESIGN*/
+@media screen and (max-width: 768px) {
+    .nav-menu {
+     position: fixed;
+        left: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: #333;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+        padding: 2rem 0;
+    }
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-item {
+        margin: 1rem 0;
+    }
+
+    .nav-toggle {
+        display: flex;
+    }
+    /* Animated hamburger */
+    .nav-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .nav-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+/* Extra small devices */
+@media screen and (max-width: 480px) {
+    .nav-container {
+        padding: 0 15px;
+    }
+    
+    .nav-logo .logo {
+        font-size: 1.5rem;
+    }
+}
+/* CONTENT */
+.content {
+    grid-area: content;
+    background-color: white;
+    color: black;
+    padding: 20px;
+}
+
+/* ADS */
+.ads { 
+    grid-area: ads;
+    background-color: antiquewhite;
+    color: black;
+    padding: 20px;
+}
+
+/* FOOTER */
+.footer {
+    background-color: #e6b0b0;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/*  DESIGN */
+header, nav, .content, .ads, footer {
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Hover effect */
+nav:hover, .content:hover, .ads:hover {
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+.nav-link {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 10px 20px;        /* ← TAMBAH INI */
+    border-radius: 30px;       /* ← TAMBAH INI */
+    transition: all 0.3s ease; /* ← TAMBAH INI */
+    display: inline-block;     /* ← TAMBAH INI */
+}
+
+.nav-link:hover {
+    background-color: #d08d8d; /* Warna background */
+    color: #fffefe;               /* Warna teks */
+    transform: translateY(-2px); /* Efek naik */
+}
+
+.content {
+ max-width: 540px;
+  margin: 0 auto;
+  list-style: none;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 30px 34px;
+  border-radius: 28px;
+  box-shadow: 0 20px 45px rgba(178, 58, 72, 0.18);
+  backdrop-filter: blur(6px);
+}
+.content li {
+  padding: 13px 0;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(178, 58, 72, 0.12);
+}
+.content li:last-child {
+  border-bottom: none;
+}
+
+@keyframes softFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.content{
+    text-align: center;
+}
+.identity{
+    list-style: none;
+    padding-left: 0;
+}
+.content{
+    animation: softFade 0.8s ease forwards;
+}
+@keyframes softFade{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
